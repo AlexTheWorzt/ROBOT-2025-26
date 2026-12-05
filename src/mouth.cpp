@@ -12,8 +12,7 @@ void init_mouth(){
 
 bool mouth_sens(){
     valore = analogRead(SENSORE_BOCCA);
-    bool valoreb = (valore < 1000) ?  true : false;
-    // Serial.println(valoreb);
+    bool valoreb = (valore >  250) ?  false : true;
     return valoreb;
 }
 

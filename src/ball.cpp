@@ -84,3 +84,12 @@ void test_palla() {
     else Serial.println("non si vede la palla");
      delay(500);
 }
+
+void test_sensori()
+{
+    while (SERIAL_PALLA.available())
+    {
+        uint8_t messaggio = SERIAL_PALLA.read();
+        Serial.println(messaggio);
+    }
+}

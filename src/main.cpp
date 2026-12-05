@@ -9,7 +9,6 @@
 #include "cam.h"
 #include "mouth.h"
 #include "kicker.h"
-#include "buzzer.h"
 
 
 
@@ -23,36 +22,44 @@ void setup(){
   init_cam();
   init_mouth();
   init_kicker();
-  buzzer_init();
 }
 
 void loop(){
-  // attacker();
-  Get_Out_Line();
+  // get_last_attack_angle();
+  attacker();
+  // attacker_cam();
+  // attacker_cam_morena();
+  // Get_Out_Line();
+  // tremolio();
 
 
   // MOT_test_4ruote();
-  //MOT_test_diagonali();
-  //MOT_test_quadrato();
-  //Serial.println(read_imu());
-  //Serial.println("oooo");
-  // loopDriverCtrl(0, 100);
+  // MOT_test_diagonali();
+  // MOT_test_quadrato();
+  // Serial.println(read_imu());
+  // read_imu();
+  // Serial.println("oooo");
+  // loopDriverCtrl(0, 0);
   // test_imu();
   // test_inter_imu();
-  //read_imu();
+  // read_imu();
   // test_diagonali();
   //test_quadrato();
-  // line_Read_val();
   // test_line();
-  // loopDriverCtrl(0, 150);
+  // loopDriverCtrl(0, 65);
   // test_palla();
-  // test_porta();
-  // leggi_telecamera();
+  // test_sensori();
+
+  // leggi_palla();
+  // int attack_angle = passa_angolo_palla();
+  // loopDriverCtrl(attack_angle, 80);
+  
+  //test_porta();
   // test_mouth();
-  // mouth_sens();
+  // Serial.println(mouth_sens());
   // kicker_test(); 
   // kicker_test_mouth();
-  // loopDriverCtrl_distortion(0, 0);
+  // loopDriverCtrl_distortion(0, 150);
 }
 
 

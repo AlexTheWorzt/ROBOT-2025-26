@@ -21,14 +21,14 @@ void line_init()
     pinMode(S4IN,INPUT);
     pinMode(S4ES,INPUT);
 
-    color[0] = (600);
+    color[0] = (700);
     color[1] = (600); 
-    color[2] = (500); 
-    color[3] = (500);
+    color[2] = (750); 
+    color[3] = (700);
     color[4] = (700);
-    color[5] = (960);
-    color[6] = (600);
-    color[7] = (600);
+    color[5] = (700);
+    color[6] = (700);
+    color[7] = (650);
 }
 
 void test_line()
@@ -106,7 +106,7 @@ void Get_Out_Line()
     else if (line_Sens[2] >= color[2] && line_Sens[3] >= color[3] && line_Sens[6] >= color[6] && line_Sens[7] >= color[7] && line_Sens[0] >= color[0] && line_Sens[1] >= color[1])
     {
         unsigned long tempo = millis();
-        while (millis() - tempo <= 200)
+        while (millis() - tempo <= 300)
         {
             loopDriverCtrl(180, 255);
         }
@@ -225,7 +225,7 @@ void Get_Out_Line()
     else if (line_Sens[0] >= color[0])
     {
         unsigned long tempo = millis();
-                while (millis() - tempo <= 100)
+                while (millis() - tempo <= 200)
                 {
                     loopDriverCtrl(line_Sens_Ang[0], 255);
                 }
@@ -233,7 +233,7 @@ void Get_Out_Line()
     else if (line_Sens[1] >= color[1])
     {
         unsigned long tempo = millis();
-                while (millis() - tempo <= 100)
+                while (millis() - tempo <= 200)
                 {
                     loopDriverCtrl(line_Sens_Ang[1], 180);
                 }
@@ -257,7 +257,7 @@ void Get_Out_Line()
     else if (line_Sens[4] >= color[4])
     {
         unsigned long tempo = millis();
-                while (millis() - tempo <= 200)
+                while (millis() - tempo <= 250)
                 {
                     loopDriverCtrl(line_Sens_Ang[4], 255);
                 }
@@ -265,7 +265,7 @@ void Get_Out_Line()
     else if (line_Sens[5] >= color[5])
     {
         unsigned long tempo = millis();
-                while (millis() - tempo <= 200)
+                while (millis() - tempo <= 250)
                 {
                     loopDriverCtrl(line_Sens_Ang[5], 180);
                 }

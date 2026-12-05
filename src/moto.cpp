@@ -200,7 +200,7 @@ void loopDriverCtrl(int alfa, int velocita){
 
 /*                                PRIMO PROTOTIPO DI STORCIMENTO CON TELECAMERA (da sistemare)                                */
 
-void loopDriverCtrl_distortion(int alfa, int velocita){
+void loopDriverCtrl_distortion2(int alfa, int velocita){
 
     unsigned long tempo = millis();
     float distortion = get_angolo_porta_attacco();
@@ -276,6 +276,70 @@ void loopDriverCtrl_distortion(int alfa, int velocita){
     
     
 }
+
+
+
+void loopDriverCtrl_distortion(int alfa, int velocita){
+
+    int vx = velocita * cos(radians(alfa));
+    int vy =  velocita * sin(radians(alfa));
+
+    // Serial.print("Angolo= ");
+    // Serial.println(get_angolo_porta_attacco());
+    
+    if (get_angolo_porta_attacco() < 91 && get_angolo_porta_attacco() > -91)
+    {
+        setpoint = get_angolo_porta_attacco() * 1.7;
+        // Serial.print("Setpoint: ");
+        // Serial.println(setpoint);
+    }
+    else setpoint = 0;
+
+    int angle, angle2; float orient_mot;
+    angle = read_imu();
+    angle2 = (angle > 180) ? angle - 360 : angle; 
+    input=angle2;
+
+    if (!ctrlOrient.Compute()) return;
+
+    orient_mot = 0;
+
+        int v1 = -vx * sin(radians(315) + orient_mot) + vy * cos(radians(315) + orient_mot) - output;
+        int v2 = -vx * sin(radians(45) + orient_mot) + vy * cos(radians(45) + orient_mot) - output;
+        int v3 = -vx * sin(radians(135) + orient_mot) + vy * cos(radians(135) + orient_mot) - output;
+        int v4 = -vx * sin(radians(225) + orient_mot) + vy * cos(radians(225) + orient_mot) - output;
+        
+        motori_Mov(0, -v1); 
+        motori_Mov(1, -v2); 
+        motori_Mov(2, -v3); 
+        motori_Mov(3, -v4); 
+
+
+
+        /*                                            PICCOLO TEST DELLA FORMULA                                               
+        
+            Test da scommentare per vedere ogni valore che il robot sta calcolando
+        */
+        // test formula motori
+    
+        // Serial.println("VX");
+        // Serial.println(vx);
+        // Serial.println("VY");
+        // Serial.println(vy);
+        // Serial.println("Velocità per motore");
+        // Serial.println(-v1);
+        // Serial.println(-v2);
+        // Serial.println(-v3);
+        // Serial.println(-v4);
+        // Serial.print("Angolo porta passato: ");
+        // Serial.println(get_angolo_porta_attacco());
+        // Serial.print("Setpoint: ");
+        // Serial.println(setpoint);
+        // Serial.print("output PID: ");
+        // Serial.println(output);
+}
+
+
 
         
 

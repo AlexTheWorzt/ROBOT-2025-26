@@ -54,9 +54,9 @@ void motori_Mov(int ind /*indice del motore*/, int pwm /*pwm del motore*/)
 void MOT_test_4ruote(){
 
   for (int i = 0; i < 4; i++){
-  motori_Mov(i, 255);
+  motori_Mov(i, 100);
   delay(1000);
-  motori_Mov(i, -255);
+  motori_Mov(i, -100);
   delay(1000);
   motori_Mov(i, 0);
   }

@@ -11,6 +11,52 @@
 #include "mouth.h"
 #include "kicker.h"
 
+
+static int last_attack_angle = 0;
+
+
+int get_last_attack_angle()
+{
+     leggi_palla();
+     unsigned long tempo = 0;
+     int ritardo = 15;
+     if(millis() - tempo > ritardo)
+     {
+          last_attack_angle = passa_angolo_palla();
+          tempo = millis();
+     }
+     return last_attack_angle;
+}
+
+void tremolio()
+{
+     unsigned long tempo = 0;
+     int ritardo = 100;
+     // leggi_palla();
+     // int attack_angle = passa_angolo_palla();
+     // bool ball_in_mouth = mouth_sens();
+     // bool ball_is_real = palla_Vista();
+     // float goal_angle = get_angolo_porta_attacco();
+
+     // while((attack_angle >=330 && attack_angle <=46) && ball_is_real == false)
+     // {
+          
+     // }
+     tempo = millis();
+     while(millis() - tempo < ritardo)
+     {
+          loopDriverCtrl_distortion(90, speed);
+     }
+     tempo = millis();
+     while(millis() - tempo < ritardo)
+     {
+          loopDriverCtrl(270, speed);
+     }
+     tempo = millis();
+}
+
+
+
 void attacker()
 {
      leggi_palla();
@@ -19,16 +65,17 @@ void attacker()
      bool ball_is_real = palla_Vista();
      float goal_angle = get_angolo_porta_attacco();
 
+     
      if (ball_is_real == false)
      {
-          loopDriverCtrl(180, 150);
+          loopDriverCtrl(180, 65);
      }
      else
-     // {
-        if (ball_in_mouth)
+     {
+     if (ball_in_mouth)
           {
                // unsigned long tempo = millis();
-               loopDriverCtrl(goal_angle, speed);
+               loopDriverCtrl(/*goal_angle*/ 0, speed);
                // if (millis() - tempo > 50)
                // {
                     // float dist_attack_goal = get_distanza_porta_attacco();
@@ -38,53 +85,53 @@ void attacker()
                // }
                // }
           }
-       
-          else 
-          {
-               // if (last_attack_angle > 290 && (attack_angle > 0 && attack_angle < 30))
+
+     else
+     {
+          if
+               (attack_angle >= 350 || attack_angle <= 16)
+               {
+                    loopDriverCtrl(0, speed);    
+               }
+               // else if(attack_angle >= 11 && attack_angle <= 46)
                // {
-               //      unsigned long tempo = millis();
-               //  while (millis() - tempo <= 100)
-               //  {
-               //      loopDriverCtrl(270, speed);
-               //  }
+               //      attack_angle *= 3;
+               //      loopDriverCtrl(attack_angle, speed);
                // }
-               if
- //              else if
-                (attack_angle >= 356 || attack_angle <= 20)
+               else if(attack_angle >= 7 && attack_angle <= 25)
                {
-                    loopDriverCtrl(attack_angle, speed);
+                    attack_angle *= 3;
+                    loopDriverCtrl(attack_angle, speed - 50);
                }
-               else if (attack_angle >= 21 && attack_angle <= 90)
+               else if(attack_angle >= 26 && attack_angle <= 46)
                {
-                    attack_angle *= 1.9;
-                    loopDriverCtrl(attack_angle, speed);
+                    attack_angle *= 2;
+                    loopDriverCtrl(attack_angle, speed - 25);
                }
-               else if (attack_angle >= 91 && attack_angle <= 150)
+               else if (attack_angle >= 47 && attack_angle <= 140)
                {
-                    attack_angle *= 1.6;
+                    attack_angle *= 1.8;
                     loopDriverCtrl (attack_angle, speed);
                }
-               else if (attack_angle >= 151 && attack_angle <= 195)
+               else if (attack_angle >= 141 && attack_angle <= 180)
                {
-                    attack_angle *= 1.2;
+                    attack_angle *= 1.5;
                     loopDriverCtrl (attack_angle, speed);
                }
-               else if (attack_angle >= 196 && attack_angle <= 270)
+               else if (attack_angle >= 181 && attack_angle <= 270)
                {
-                    attack_angle /= 1.3;
+                    attack_angle /= 1.35;
                     loopDriverCtrl (attack_angle, speed);
                }
-               else if (attack_angle >= 271 && attack_angle <= 355)
+               else if (attack_angle >= 271 && attack_angle <= 351)
                {
-                    attack_angle /= 1.5;
-                    loopDriverCtrl (attack_angle, speed);
+                    attack_angle /= 1.25 ;
+                    loopDriverCtrl (attack_angle, speed - 50);
                }
           else loopDriverCtrl(attack_angle, speed);
-          // last_attack_angle = passa_angolo_palla();
-          Serial.println(attack_angle);  
-
-          }
+          // Serial.println(attack_angle);
+     }    
+     }
      
 }
 
@@ -174,12 +221,7 @@ if (ball_in_mouth)
 
 
 
-int get_last_attack_angle()
-{
-     leggi_palla();
-     int last_angle = passa_angolo_palla();
-     return last_angle;
-}
+
 
 
 

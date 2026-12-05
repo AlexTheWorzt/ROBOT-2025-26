@@ -8,5 +8,6 @@ int passa_distanza_palla();
 void test_palla ();
 bool palla_Vista();
 bool palla_nonvista();
+void test_sensori();
 
 #endif

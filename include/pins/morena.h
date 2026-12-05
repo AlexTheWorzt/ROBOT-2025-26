@@ -4,13 +4,13 @@
 
 //motore 1
 #define MOT1_PWM 4
-#define MOT1_A 10 //9
-#define MOT1_B 9 //10
+#define MOT1_A 10
+#define MOT1_B 9
 
 //motore 2
 #define MOT2_PWM 5
-#define MOT2_A 12 //11
-#define MOT2_B 11 //12
+#define MOT2_A 11
+#define MOT2_B 12
 
 //motore 3
 #define MOT3_PWM 2
@@ -19,8 +19,8 @@
 
 //motore 4
 #define MOT4_PWM 3
-#define MOT4_A 32 //31
-#define MOT4_B 31 //32
+#define MOT4_A 32
+#define MOT4_B 31
 
 
 //sensori linee

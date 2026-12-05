@@ -19,8 +19,8 @@
 
 //motore 4
 #define MOT4_PWM 3
-#define MOT4_A 32 //31
-#define MOT4_B 31 //32
+#define MOT4_A 31 //31
+#define MOT4_B 32 //32
 
 
 //sensori linee

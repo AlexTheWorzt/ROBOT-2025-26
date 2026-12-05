@@ -15,13 +15,13 @@ void kicker_fire() {
     unsigned long t = millis();
     
     // Se è in stato HIGH e sono passati 1000ms
-    if (isHigh && (t - lastChangeTime >= 200)) {
+    if (isHigh && (t - lastChangeTime >= 1000)) {
         digitalWrite(KICKER_PIN, LOW);    // Spegni
         isHigh = false;                   // Aggiorna stato
         lastChangeTime = t;             // Reset timer
     }
     // Se è in stato LOW e sono passati 1000ms
-    else if (!isHigh && (t - lastChangeTime >= 500)) {
+    else if (!isHigh && (t - lastChangeTime >= 1000)) {
         digitalWrite(KICKER_PIN, HIGH);   // Accendi
         isHigh = true;                    // Aggiorna stato
         lastChangeTime = t;             // Reset timer
